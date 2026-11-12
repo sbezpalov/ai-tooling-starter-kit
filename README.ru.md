@@ -1,41 +1,42 @@
 # AI Tooling Starter Kit
 
 [![CI](https://github.com/sbezpalov/ai-tooling-starter-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sbezpalov/ai-tooling-starter-kit/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [English](README.md) · **Русский**
 
-Единый каркас конфигов для базового набора AI-инструментов — **Claude, Codex, Cursor,
-Gemini/Antigravity** — который разворачивается одной командой в любом
-новом проекте. Экономит время и токены: контекст проекта описывается один раз.
+Единый каркас конфигов для **Cursor, Codex, Kimi Code, Claude,
+Gemini/Antigravity, Devin/Windsurf, GitHub Copilot и OpenCode**. Контекст проекта
+описывается один раз и разворачивается одной командой.
 
-Текущий релиз: **2.1.0** (см. [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.ru.md](CHANGELOG.ru.md)).
+Текущий релиз: **2.2.0** (см. [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.ru.md](CHANGELOG.ru.md)).
 «Модель v2» ниже — название архитектурного поколения (AGENTS.md), не semver.
 Шаблоны каркаса и вывод CLI по умолчанию на **английском**; русские документы — в `*.ru.md`.
 
 ## Модель (v2 — AGENTS.md)
 
-**`AGENTS.md` = единый источник истины.** Его читают нативно Codex, Cursor, Google
-Antigravity/Gemini и другие AGENTS-совместимые инструменты — поэтому контекст не нужно
-дублировать и не нужен «файл-указатель, который никто не открывает». Claude Code и
-Gemini CLI получают его через импорт `@AGENTS.md`; остальные файлы — специфика инструментов.
+**`AGENTS.md` = единый источник истины.** Его нативно читают Codex, Cursor, Kimi Code,
+Devin/Windsurf, OpenCode и Copilot CLI. Claude Code и Gemini CLI используют тонкие
+файлы-импорты; для Copilot есть тонкий мост для поверхностей, где `AGENTS.md`
+загружается не всегда.
 
 | Файл | Инструмент | Роль |
 |------|-----------|------|
-| `AGENTS.md` | Codex (CLI / IDE / приложение), все агенты | ★ нумерованные разделы: проект, стек, структура, статус, как вносить изменения, список «никогда», критерии готовности, раскладка инструментов |
-| `.cursor/rules/*.mdc` + `.cursorignore` | Cursor | правила (`000-project`, `010-safety`); `AGENTS.md` Cursor читает нативно |
+| `AGENTS.md` | Codex, Cursor, Kimi Code, Devin/Windsurf, OpenCode, Copilot CLI | ★ общие инструкции и контракт проверки |
+| `.cursor/rules/*.mdc` + `.cursorignore` | Cursor / `cursor-agent` | областные правила и исключения; общее остаётся в `AGENTS.md` |
 | `CLAUDE.md` + `.claude/` | Claude Code / Cowork | импорт `@AGENTS.md` + `commands/`, `agents/`, `settings.json` |
 | `GEMINI.md` | Gemini CLI / Antigravity | импорт `@./AGENTS.md` + специфика Gemini; Antigravity читает `AGENTS.md` нативно |
+| `.github/copilot-instructions.md` | VS Code / GitHub Copilot | тонкий указатель на `AGENTS.md` |
 | `.ai/README.md` + `.ai/artifacts/` | — | карта раскладки + артефакты всех инструментов |
 | `.ai/manifest.json` | — | версия кита + список файлов кита (для будущих обновлений) |
 
 Планы, исследования и другие долговечные результаты сессий всех инструментов лежат в
 одном месте — `.ai/artifacts/`.
 
-Codex не нужен файл-редирект: он нативно находит `AGENTS.md`. Кит намеренно оставляет
-`.codex/config.toml` опциональным — модель, разрешения и интеграции стоит настраивать,
-только когда у конкретного репозитория есть такая потребность.
+Конфигурация рантайма остаётся опциональной: модель, разрешения и интеграции нужны
+только при конкретной потребности. Aide от CodeStory архивирован; в нём можно открыть
+`AGENTS.md` явно, но кит не обещает автоматическое обнаружение.
 
 > Почему AGENTS.md, а не `.ai/shared-context.md` (как в v1): AGENTS — растущий кросс-
 > инструментальный стандарт, читается инструментами напрямую → меньше косвенности.
@@ -229,16 +230,31 @@ alias ai-init="/path/to/ai-tooling-starter-kit/init-ai-tooling.sh"
 скрипта (Python 3.9+, без зависимостей):
 
 ```bash
-python3 skills/repo-tidy/scripts/check_layout.py /path/to/repo   # ✗ ошибки, ! предупреждения
+python3 skills/repo-tidy/scripts/check_layout.py /path/to/repo   # ERROR / OK, ! предупреждения
 python3 skills/repo-tidy/scripts/md_links.py /path/to/repo --fix # починка относительных ссылок
 ```
 
-Чтобы навык был доступен Claude Code во всех проектах, сделайте ссылку в каталог навыков —
-тогда обновления кита приходят через `git pull`:
+Чтобы навык видели агенты с поддержкой переносимого Agent Skills, создайте ссылку в
+`~/.agents/skills/`. Claude Code может брать тот же источник через `~/.claude/skills/`.
+Ссылки подхватывают обновления после `git pull`.
+
+macOS / Linux:
 
 ```bash
+mkdir -p ~/.agents/skills ~/.claude/skills
+ln -s "$PWD/skills/repo-tidy" ~/.agents/skills/repo-tidy
 ln -s "$PWD/skills/repo-tidy" ~/.claude/skills/repo-tidy
 ```
+
+Windows PowerShell (Developer Mode или права на symlink могут быть обязательны):
+
+```powershell
+New-Item -ItemType Directory -Force ~/.agents/skills, ~/.claude/skills | Out-Null
+New-Item -ItemType SymbolicLink -Path ~/.agents/skills/repo-tidy -Target "$PWD/skills/repo-tidy"
+New-Item -ItemType SymbolicLink -Path ~/.claude/skills/repo-tidy -Target "$PWD/skills/repo-tidy"
+```
+
+Если symlink недоступен, скопируйте каталог и повторяйте копирование после обновлений.
 
 Дальше попросите агента «приведи репозиторий в порядок». CI прогоняет сверщик на этом
 репозитории и на свежем скаффолде.
@@ -257,5 +273,5 @@ Issues и pull request'ы приветствуются — см. [CONTRIBUTING.m
 открытые проекты.
 
 ---
-*Релиз 2.1.0 проверяется в CI: dry-run, реальный прогон, идемпотентность и побайтовое
+*Релиз 2.2.0 проверяется в CI: dry-run, реальный прогон, идемпотентность и побайтовое
 совпадение результата трёх реализаций (ubuntu + windows-latest, PowerShell 5.1 и 7).*

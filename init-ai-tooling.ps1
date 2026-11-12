@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    init-ai-tooling.ps1 (2.1.0, AGENTS.md model) — PowerShell version for Windows 11/10.
+    init-ai-tooling.ps1 (2.2.0, AGENTS.md model) — PowerShell version for Windows 11/10.
 
 .DESCRIPTION
     Deploys an AI tooling scaffold (Claude, Codex, Cursor, Gemini/Antigravity) in the
@@ -54,7 +54,7 @@ param (
 )
 
 # Separate constant from -Version: PowerShell variable names are case-insensitive.
-$ToolVersion = "2.1.0"
+$ToolVersion = "2.2.0"
 
 $ErrorActionPreference = "Stop"
 
@@ -197,8 +197,9 @@ $ProjectFiles = @(
     [pscustomobject]@{ Path = "AGENTS.md"; Content = @'
 # AGENTS.md — __NAME__
 
-> Shared instructions for AI coding agents and humans. Codex, Cursor, Google Antigravity/Gemini,
-> and other AGENTS-compatible tools read this file natively; Claude Code imports it from `CLAUDE.md`.
+> Shared instructions for AI coding agents and humans. Codex, Cursor, Kimi Code, Devin/Windsurf,
+> OpenCode, Copilot CLI and other AGENTS-compatible tools read this file natively. Claude Code
+> and Gemini CLI import it through their tool-specific files.
 > Keep it short: write down only what an agent cannot infer from the code.
 
 ## 1. Project
@@ -280,6 +281,13 @@ __pycache__/
 
 .DS_Store
 '@ }
+    [pscustomobject]@{ Path = ".github/copilot-instructions.md"; Content = @'
+# GitHub Copilot instructions
+
+Repository-wide rules live in `../AGENTS.md`. Read and follow that file before planning,
+editing, reviewing, or running commands. Keep only Copilot-specific additions here; do not
+duplicate shared project rules.
+'@ }
     [pscustomobject]@{ Path = "CLAUDE.md"; Content = @'
 # CLAUDE.md — __NAME__
 
@@ -344,21 +352,25 @@ Google Antigravity reads `AGENTS.md` natively.
     [pscustomobject]@{ Path = ".ai/README.md"; Content = @'
 # .ai/ — AI tooling layout
 
-**Source of truth — [`../AGENTS.md`](../AGENTS.md)** (read natively by Codex, Cursor,
-Antigravity/Gemini, and others). Other files only add tool-specific detail.
+**Source of truth — [`../AGENTS.md`](../AGENTS.md)**. Other files only bridge tools that need
+their own entry point or add tool-specific detail.
 
 | Tool | File | Artifacts |
 |---|---|---|
-| All agents | `AGENTS.md` | `.ai/artifacts/` |
-| Codex (CLI / IDE / app) | `AGENTS.md` (native); optional `.codex/config.toml` | `.ai/artifacts/` |
-| Cursor | `AGENTS.md` (native); `.cursor/rules/*.mdc`; `.cursorignore` | `.ai/artifacts/` |
+| Codex (Desktop / CLI / IDE) | `AGENTS.md` (native); optional `.codex/config.toml` | `.ai/artifacts/` |
+| Cursor / `cursor-agent` | `AGENTS.md` (native); `.cursor/rules/*.mdc`; `.cursorignore` | `.ai/artifacts/` |
+| Kimi Code (Desktop / CLI) | `AGENTS.md` (native) | `.ai/artifacts/` |
 | Claude (Code / Cowork) | `CLAUDE.md` (`@AGENTS.md` import); `.claude/` | `.ai/artifacts/` |
 | Gemini CLI / Antigravity | `GEMINI.md` (`@AGENTS.md` import); Antigravity reads `AGENTS.md` | `.ai/artifacts/` |
+| Devin / Windsurf | `AGENTS.md` (native) | `.ai/artifacts/` |
+| VS Code / GitHub Copilot CLI | `AGENTS.md` where supported; `.github/copilot-instructions.md` bridge | `.ai/artifacts/` |
+| OpenCode | `AGENTS.md` (native) | `.ai/artifacts/` |
+| Aide (legacy, archived) | Open `AGENTS.md` explicitly; no maintained repository-instructions contract | `.ai/artifacts/` |
 
 ## Rule
 Project changes → edit **`AGENTS.md`**. Tool-specific detail → that tool's file.
-Codex needs no redirect file; add `.codex/config.toml` only for concrete repository-specific
-settings. An artifact is a durable session result (plan, research, diff, task list).
+Do not duplicate shared rules in tool-specific files. Add runtime configuration only for a
+concrete repository need. An artifact is a durable session result (plan, research, diff, task list).
 `manifest.json` lists the files this kit generated; `--prune-legacy` reports leftovers
 from older kit versions.
 
@@ -375,6 +387,7 @@ from older kit versions.
     ".cursor/rules/000-project.mdc",
     ".cursor/rules/010-safety.mdc",
     ".cursorignore",
+    ".github/copilot-instructions.md",
     "CLAUDE.md",
     ".claude/README.md",
     ".claude/settings.json",

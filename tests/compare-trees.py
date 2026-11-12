@@ -25,12 +25,16 @@ SIGNATURE = re.compile(
 
 CODEX_CONTRACT = {
     "AGENTS.md": (
-        b"Codex, Cursor, Google Antigravity/Gemini",
+        b"Codex, Cursor, Kimi Code, Devin/Windsurf",
         b"Codex reads this file natively and uses the shared artifacts directory.",
     ),
     ".ai/README.md": (
-        b"| Codex (CLI / IDE / app) |",
+        b"| Codex (Desktop / CLI / IDE) |",
         b"optional `.codex/config.toml`",
+    ),
+    ".github/copilot-instructions.md": (
+        b"Repository-wide rules live in `../AGENTS.md`.",
+        b"do not\nduplicate shared project rules",
     ),
 }
 

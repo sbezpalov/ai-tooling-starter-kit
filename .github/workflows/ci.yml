@@ -101,6 +101,13 @@ jobs:
           cd "$RUNNER_TEMP/direct-tree" && git init -q && git add -A
           python3 "$GITHUB_WORKSPACE/skills/repo-tidy/scripts/check_layout.py" .
 
+      - name: repo-tidy output is safe in non-UTF consoles
+        env:
+          PYTHONIOENCODING: ascii
+        run: |
+          python3 skills/repo-tidy/scripts/check_layout.py .
+          python3 skills/repo-tidy/scripts/md_links.py .
+
       - name: also-repo bash == python
         run: |
           mkdir -p "$RUNNER_TEMP/also-bash" "$RUNNER_TEMP/also-py"

@@ -10,8 +10,14 @@ English: [CHANGELOG.md](CHANGELOG.md).
 
 ## [Unreleased]
 
+## [2.2.0] — 2026-11-12
+
 ### Добавлено
 
+- Генерируется `.github/copilot-instructions.md`: тонкий мост к `AGENTS.md` для
+  поверхностей VS Code и GitHub Copilot без дублирования правил.
+- Проверенная карта совместимости для Cursor, Codex, Kimi Code, Claude,
+  Gemini/Antigravity, Devin/Windsurf, GitHub Copilot и OpenCode. Aide честно отмечен как архивный.
 - `skills/repo-tidy/`: навык агента для традиции раскладки, которую генерирует кит, —
   `SKILL.md`, `reference/standard.md` (+ `standard.ru.md`), `scripts/check_layout.py`
   (сообщения на английском) и `scripts/md_links.py`. README → «Порядок в репозитории».
@@ -22,6 +28,9 @@ English: [CHANGELOG.md](CHANGELOG.md).
 
 ### Изменено
 
+- Консольный вывод `repo-tidy` использует ASCII-статусы и безопасно экранирует
+  непредставимые символы; консоли CP1251 и ASCII больше не роняют проверку.
+- CI принудительно прогоняет оба скрипта `repo-tidy` в ASCII-режиме.
 - Примеры ADR-префикса в справке и README нейтральные (`API`, `web-portal` → `WEB`).
 - Стандарт `repo-tidy` (+ `.ru`) совпадает с тем, что генерирует кит: без `PERPLEXITY.md` /
   `.cursorrules` (кит считает их устаревшими), полный генерируемый deny-список и строки

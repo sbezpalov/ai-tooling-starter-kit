@@ -11,8 +11,14 @@ copies it into the scripts.
 
 ## [Unreleased]
 
+## [2.2.0] — 2026-11-12
+
 ### Added
 
+- Generated `.github/copilot-instructions.md`: a thin bridge to `AGENTS.md` for VS Code
+  and GitHub Copilot surfaces without duplicating repository rules.
+- A verified compatibility map for Cursor, Codex, Kimi Code, Claude, Gemini/Antigravity,
+  Devin/Windsurf, GitHub Copilot and OpenCode. Aide is documented honestly as archived.
 - `skills/repo-tidy/`: the agent skill for the layout tradition the kit generates —
   `SKILL.md`, `reference/standard.md` (+ `standard.ru.md`), `scripts/check_layout.py`
   (English messages) and `scripts/md_links.py`. README → "Keeping a repository tidy".
@@ -23,6 +29,9 @@ copies it into the scripts.
 
 ### Changed
 
+- `repo-tidy` console output uses ASCII status labels and safely escapes characters that
+  the active console encoding cannot represent; CP1251 and ASCII consoles no longer crash.
+- CI includes a forced-ASCII regression check for both `repo-tidy` scripts.
 - ADR prefix examples in help text and READMEs are neutral (`API`, `web-portal` → `WEB`).
 - `repo-tidy` standard (+ `.ru`) matches what the kit generates: no `PERPLEXITY.md` /
   `.cursorrules` (the kit reports them as legacy), the full generated deny list and

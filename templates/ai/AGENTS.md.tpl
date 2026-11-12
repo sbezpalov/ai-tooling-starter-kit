@@ -1,7 +1,8 @@
 # AGENTS.md — __NAME__
 
-> Shared instructions for AI coding agents and humans. Codex, Cursor, Google Antigravity/Gemini,
-> and other AGENTS-compatible tools read this file natively; Claude Code imports it from `CLAUDE.md`.
+> Shared instructions for AI coding agents and humans. Codex, Cursor, Kimi Code, Devin/Windsurf,
+> OpenCode, Copilot CLI and other AGENTS-compatible tools read this file natively. Claude Code
+> and Gemini CLI import it through their tool-specific files.
 > Keep it short: write down only what an agent cannot infer from the code.
 
 ## 1. Project

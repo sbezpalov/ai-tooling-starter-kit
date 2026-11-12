@@ -122,6 +122,9 @@ def process(md: Path, repo: Path, by_name: dict[str, list[Path]], fix: bool) -> 
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("repo", type=Path)
     parser.add_argument("--fix", action="store_true", help="repair links with a unique basename match")
@@ -131,7 +134,7 @@ def main() -> int:
     try:
         files = tracked_files(repo)
     except NotARepo as exc:
-        print(f"✗ {exc}", file=sys.stderr)
+        print(f"ERROR: {exc}", file=sys.stderr)
         return EXIT_UNUSABLE
     by_name: dict[str, list[Path]] = defaultdict(list)
     for f in files:
@@ -146,7 +149,7 @@ def main() -> int:
     remaining = [p for p in problems if " — fixed → " not in p and " — detour → " not in p]
     detours = sum(" — detour → " in p for p in problems)
     note = f" (detours {detours}, run --fix)" if detours else ""
-    print(f"{'✗' if remaining else '✓'} {repo.name}: broken links {len(remaining)}{note}")
+    print(f"{'ERROR' if remaining else 'OK'} {repo.name}: broken links {len(remaining)}{note}")
     return 1 if remaining else 0
 
 

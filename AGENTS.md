@@ -1,12 +1,13 @@
 # AGENTS.md — ai-tooling-starter-kit
 
-> Shared instructions for AI coding agents and humans. Codex, Cursor, Google Antigravity/Gemini,
-> and other AGENTS-compatible tools read this file natively; Claude Code imports it from `CLAUDE.md`.
+> Shared instructions for AI coding agents and humans. Codex, Cursor, Kimi Code, Devin/Windsurf,
+> OpenCode, Copilot CLI and other AGENTS-compatible tools read this file natively. Claude Code
+> and Gemini CLI import it through their tool-specific files.
 > Keep it short: write down only what an agent cannot infer from the code.
 
 ## 1. Project
-Starter kit that scaffolds a consistent AI-tooling layout (Claude, Codex, Cursor,
-Gemini/Antigravity) from three equivalent scripts (Bash / Python / PowerShell),
+Starter kit that scaffolds a consistent AI-tooling layout for Claude, Codex, Cursor, Kimi,
+Gemini/Antigravity, Devin/Windsurf, Copilot and OpenCode from three equivalent scripts,
 plus a repo-bootstrap companion family. Public, MIT. English is the default language
 for scaffolds and primary docs; `*.ru.md` are translations and must say the same thing.
 
@@ -28,17 +29,14 @@ Bash, Python 3.6+ (stdlib only), PowerShell 5.1 and 7+. CI — GitHub Actions
 | `.ai/`, `.claude/`, `.cursor/` | This repository's own AI layout, scaffolded by the kit (dogfood) |
 
 ## 4. Status / current priority
-- Release **2.1.0** (2026-11-04): the generated layout follows the repo-tidy tradition
-  (numbered `AGENTS.md` sections, deny-list globs, `.gitignore`, `docs/adr/`,
-  `.gitattributes`, `.editorconfig`, `--adr-prefix`) — see
-  `.ai/artifacts/2026-11-04-generator-vs-repo-tidy-tradition.md`; plus the `--desc`
-  line-break, `--also-repo` symlink and `-AlsoRepo` exit-code fixes. Tagged `v2.1.0`, CI green.
-- Unreleased: `skills/repo-tidy/` (the layout skill, checker and link fixer) now lives in this
-  repository; CI runs the checker on the repository and on a fresh scaffold.
-- Tests: no unit suite — the check is the CI parity matrix. Locally: `sync-templates --check`,
-  `shellcheck`, bash = Python = PowerShell trees for both families, and the repo-tidy checker
-  pass (2026-11-04).
-- Blocked: nothing. Next: release the `repo-tidy` skill as 2.2.0.
+- Release **2.2.0** (2026-11-12): broader agent compatibility, a Copilot bridge, the bundled
+  `repo-tidy` skill, and Windows-safe checker output. The generated layout remains one-source:
+  shared rules stay in `AGENTS.md`.
+- Tests: no unit suite — the check is the CI parity matrix. On Windows (2026-11-12), template
+  sync, Python compile, Bash syntax, bash = Python = PS 5.1 = PS 7 trees for both families,
+  idempotency, forced-ASCII output, and repo-tidy passed. ShellCheck remains a CI gate because
+  it is not installed in the verified Windows environment.
+- Blocked: nothing. Next: collect real-world feedback on the 2.2.0 compatibility matrix.
 
 ## 5. How to make changes (agent)
 ```bash

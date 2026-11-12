@@ -4,7 +4,7 @@
 Usage:
     python3 check_layout.py <repo> [<repo> ...]
 
-Errors (✗) break the tradition and fail the run; warnings (!) are worth a look but may
+Errors (ERROR) break the tradition and fail the run; warnings (!) are worth a look but may
 be deliberate. Exit 0 — clean, 1 — errors, 2 — a path is not a git work tree (it is
 skipped). Only git-tracked files are inspected. The rules are described in
 ../reference/standard.md.
@@ -106,6 +106,13 @@ def check_redirects(r: Report, files: set[str]) -> None:
             r.warn(f"{name}: {len(text.splitlines())} lines — the redirect has grown; shared rules belong in AGENTS.md")
     if ".ai/README.md" not in files:
         r.err(".ai/README.md missing — no map of tools and artifacts")
+    copilot = read(r.repo, ".github/copilot-instructions.md")
+    if copilot is None:
+        r.err(".github/copilot-instructions.md missing — some Copilot surfaces will not find AGENTS.md")
+    elif "AGENTS.md" not in copilot:
+        r.err(".github/copilot-instructions.md does not point to AGENTS.md")
+    elif len(copilot.splitlines()) > 40:
+        r.warn(".github/copilot-instructions.md is long; shared rules may be duplicated")
 
 
 def check_artifacts(r: Report, files: list[str]) -> None:
@@ -266,19 +273,22 @@ def check(repo: Path) -> Report:
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
     repos = [Path(a).resolve() for a in sys.argv[1:]] or [Path.cwd()]
     failed = unusable = False
     for repo in repos:
         try:
             r = check(repo)
         except NotARepo as exc:
-            print(f"✗ {exc}", file=sys.stderr)
+            print(f"ERROR: {exc}", file=sys.stderr)
             unusable = True
             continue
-        mark = "✗" if r.errors else "✓"
+        mark = "ERROR" if r.errors else "OK"
         print(f"{mark} {repo.name}: {len(r.errors)} errors, {len(r.warnings)} warnings")
         for e in r.errors:
-            print(f"  ✗ {e}")
+            print(f"  ERROR: {e}")
         for w in r.warnings:
             print(f"  ! {w}")
         failed |= bool(r.errors)

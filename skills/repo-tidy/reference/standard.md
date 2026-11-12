@@ -26,6 +26,7 @@ that follows this tradition; `scripts/check_layout.py` checks a repository again
 ```text
 AGENTS.md                  source of truth (sections below)
 CLAUDE.md GEMINI.md        @AGENTS.md import (or a thin redirect) + tool specifics
+.github/copilot-instructions.md  thin pointer to AGENTS.md for Copilot surfaces
 .cursorignore              Cursor reads AGENTS.md itself; no .cursorrules (legacy)
 README.md                  human entry point: what it is, quick start, structure
 CHANGELOG.md               "## Unreleased" section
@@ -75,6 +76,10 @@ after a heading is fine too.
 first." The import is more reliable: a redirect depends on the model choosing to open the file.
 After that, only Claude specifics (`.claude/` directories, settings). Do not duplicate project
 rules. More than ~40 lines is a sign that shared rules leaked out of `AGENTS.md`.
+
+`.github/copilot-instructions.md` is a short bridge for Copilot surfaces that do not load
+`AGENTS.md` consistently. It tells Copilot to read `../AGENTS.md` and contains only
+Copilot-specific additions. Shared project rules are never copied into it.
 
 ## `.ai/README.md`
 

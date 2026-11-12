@@ -24,6 +24,7 @@ English: [standard.md](standard.md).
 ```text
 AGENTS.md                  источник истины (разделы ниже)
 CLAUDE.md GEMINI.md        импорт @AGENTS.md (или тонкий редирект) + специфика инструмента
+.github/copilot-instructions.md  тонкий указатель на AGENTS.md для поверхностей Copilot
 .cursorignore              Cursor читает AGENTS.md сам; без .cursorrules (устарел)
 README.md                  точка входа для человека: что это, быстрый старт, структура
 CHANGELOG.md               раздел «## Unreleased»
@@ -73,6 +74,10 @@ docs/<прочее>/             architecture/, prd/, test-plans/, reviews/, rel
 Прочитай его первым.» — импорт надёжнее, редирект зависит от того, откроет ли модель файл.
 Дальше — только Claude-специфика (каталоги `.claude/`, settings). Не дублировать правила проекта. Больше ~40 строк — признак,
 что общее утекло из `AGENTS.md`.
+
+`.github/copilot-instructions.md` — короткий мост для поверхностей Copilot, которые не всегда
+загружают `AGENTS.md`. Он просит Copilot прочитать `../AGENTS.md` и содержит только специфику
+Copilot. Общие правила проекта в него не копируются.
 
 ## `.ai/README.md`
 

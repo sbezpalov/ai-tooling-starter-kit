@@ -1,41 +1,41 @@
 # AI Tooling Starter Kit
 
 [![CI](https://github.com/sbezpalov/ai-tooling-starter-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sbezpalov/ai-tooling-starter-kit/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **English** · [Русский](README.ru.md)
 
-One command that scaffolds a consistent config layout for the AI tools you actually use —
-**Claude, Codex, Cursor, Gemini/Antigravity** — in any new project. Describe the
-project once; every tool reads the same context. Saves time and tokens.
+One command that scaffolds a consistent config layout for **Cursor, Codex, Kimi Code,
+Claude, Gemini/Antigravity, Devin/Windsurf, GitHub Copilot and OpenCode**. Describe the
+project once; supported tools read the same context. Saves time and tokens.
 
-Current release: **2.1.0** (see [CHANGELOG.md](CHANGELOG.md)). “Model v2” below names
+Current release: **2.2.0** (see [CHANGELOG.md](CHANGELOG.md)). “Model v2” below names
 the architectural generation (AGENTS.md), not the semver. Generated scaffolds and CLI
 output are **English** by default; Russian docs live in `*.ru.md`.
 
 ## The model (v2 — AGENTS.md)
 
-**`AGENTS.md` is the single source of truth.** Codex, Cursor, Google Antigravity/Gemini and other
-AGENTS-aware tools read it natively, so context needs no duplication and there is no
-"pointer file nobody opens". Claude Code and Gemini CLI get it through an `@AGENTS.md`
-import; everything else is tool-specific detail.
+**`AGENTS.md` is the single source of truth.** Codex, Cursor, Kimi Code, Devin/Windsurf,
+OpenCode and Copilot CLI read it natively. Claude Code and Gemini CLI use thin import files;
+Copilot also gets a thin bridge for surfaces that do not load `AGENTS.md` consistently.
 
 | File | Tool | Role |
 |------|------|------|
-| `AGENTS.md` | Codex (CLI / IDE / app), all agents | ★ numbered sections: project, stack, structure, status, how to change, "never" list, definition of done, tool layout |
-| `.cursor/rules/*.mdc` + `.cursorignore` | Cursor | rules (`000-project`, `010-safety`); Cursor reads `AGENTS.md` natively |
+| `AGENTS.md` | Codex, Cursor, Kimi Code, Devin/Windsurf, OpenCode, Copilot CLI | ★ shared project instructions and verification contract |
+| `.cursor/rules/*.mdc` + `.cursorignore` | Cursor / `cursor-agent` | scoped rules and exclusions; shared rules stay in `AGENTS.md` |
 | `CLAUDE.md` + `.claude/` | Claude Code / Cowork | `@AGENTS.md` import + `commands/`, `agents/`, `settings.json` |
 | `GEMINI.md` | Gemini CLI / Antigravity | `@./AGENTS.md` import + Gemini specifics; Antigravity reads `AGENTS.md` natively |
+| `.github/copilot-instructions.md` | VS Code / GitHub Copilot | thin pointer to `AGENTS.md` for Copilot surfaces |
 | `.ai/README.md` + `.ai/artifacts/` | — | layout map + artifacts from every tool |
 | `.ai/manifest.json` | — | kit version + list of kit-owned files (for future upgrades) |
 
 Plans, research, and other durable session results from every tool go in one place:
 `.ai/artifacts/`.
 
-Codex needs no redirect file: it discovers `AGENTS.md` natively. The kit deliberately leaves
-`.codex/config.toml` optional because model, permission, and integration settings should be
-added only when a repository has a concrete need.
+Tool runtime configuration stays optional: model, permission and integration settings should
+be added only for a concrete repository need. Aide by CodeStory is archived; the kit remains
+usable there by opening `AGENTS.md` explicitly, but does not claim automatic discovery.
 
 > Why `AGENTS.md` rather than v1's `.ai/shared-context.md`: AGENTS is a growing cross-tool
 > convention read directly by the tools, which means one less layer of indirection.
@@ -228,16 +228,31 @@ dated artifacts, honest statuses, secrets closed off, git hygiene. The rules are
 no dependencies) do the checking:
 
 ```bash
-python3 skills/repo-tidy/scripts/check_layout.py /path/to/repo   # ✗ errors, ! warnings
+python3 skills/repo-tidy/scripts/check_layout.py /path/to/repo   # ERROR / OK, ! warnings
 python3 skills/repo-tidy/scripts/md_links.py /path/to/repo --fix # repair relative links
 ```
 
-To make it available to Claude Code in every project, link it into your skills folder, so
-updates to the kit reach it with `git pull`:
+To expose it to agents that support the portable Agent Skills location, link it into
+`~/.agents/skills/`. Claude Code can use the same source through `~/.claude/skills/`.
+Links keep the skill current after `git pull`.
+
+macOS / Linux:
 
 ```bash
+mkdir -p ~/.agents/skills ~/.claude/skills
+ln -s "$PWD/skills/repo-tidy" ~/.agents/skills/repo-tidy
 ln -s "$PWD/skills/repo-tidy" ~/.claude/skills/repo-tidy
 ```
+
+Windows PowerShell (Developer Mode or elevated symlink privileges may be required):
+
+```powershell
+New-Item -ItemType Directory -Force ~/.agents/skills, ~/.claude/skills | Out-Null
+New-Item -ItemType SymbolicLink -Path ~/.agents/skills/repo-tidy -Target "$PWD/skills/repo-tidy"
+New-Item -ItemType SymbolicLink -Path ~/.claude/skills/repo-tidy -Target "$PWD/skills/repo-tidy"
+```
+
+If symlinks are unavailable, copy the directory instead and recopy it after updates.
 
 Then ask the agent to "tidy this repository". CI runs the checker on this repository and on a
 fresh scaffold.
@@ -255,5 +270,5 @@ in **all three scripts at once**, or CI will catch the divergence. For security 
 projects freely.
 
 ---
-*Release 2.1.0 is exercised by CI: dry-run, real run, idempotency, and byte-for-byte
+*Release 2.2.0 is exercised by CI: dry-run, real run, idempotency, and byte-for-byte
 equality across all three implementations (ubuntu + windows-latest, PowerShell 5.1 and 7).*

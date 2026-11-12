@@ -9,6 +9,7 @@
     ".cursor/rules/000-project.mdc",
     ".cursor/rules/010-safety.mdc",
     ".cursorignore",
+    ".github/copilot-instructions.md",
     "CLAUDE.md",
     ".claude/README.md",
     ".claude/settings.json",
