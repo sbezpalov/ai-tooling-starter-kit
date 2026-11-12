@@ -13,6 +13,7 @@ their own entry point or add tool-specific detail.
 | Devin / Windsurf | `AGENTS.md` (native) | `.ai/artifacts/` |
 | VS Code / GitHub Copilot CLI | `AGENTS.md` where supported; `.github/copilot-instructions.md` bridge | `.ai/artifacts/` |
 | OpenCode | `AGENTS.md` (native) | `.ai/artifacts/` |
+| DeepSeek Harness | `AGENTS.md` (native); `.agents/skills/` (native); optional `.dsh/` profiles | `.ai/artifacts/` |
 | Aide (legacy, archived) | Open `AGENTS.md` explicitly; no maintained repository-instructions contract | `.ai/artifacts/` |
 
 ## Rule

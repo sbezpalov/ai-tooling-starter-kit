@@ -1,13 +1,13 @@
 # AGENTS.md — ai-tooling-starter-kit
 
 > Shared instructions for AI coding agents and humans. Codex, Cursor, Kimi Code, Devin/Windsurf,
-> OpenCode, Copilot CLI and other AGENTS-compatible tools read this file natively. Claude Code
+> OpenCode, DeepSeek Harness, Copilot CLI and other AGENTS-compatible tools read this file natively. Claude Code
 > and Gemini CLI import it through their tool-specific files.
 > Keep it short: write down only what an agent cannot infer from the code.
 
 ## 1. Project
 Starter kit that scaffolds a consistent AI-tooling layout for Claude, Codex, Cursor, Kimi,
-Gemini/Antigravity, Devin/Windsurf, Copilot and OpenCode from three equivalent scripts,
+Gemini/Antigravity, Devin/Windsurf, Copilot, OpenCode and DeepSeek Harness from three equivalent scripts,
 plus a repo-bootstrap companion family. Public, MIT. English is the default language
 for scaffolds and primary docs; `*.ru.md` are translations and must say the same thing.
 
@@ -32,6 +32,8 @@ Bash, Python 3.6+ (stdlib only), PowerShell 5.1 and 7+. CI — GitHub Actions
 - Release **2.2.0** (2026-11-12): broader agent compatibility, a Copilot bridge, the bundled
   `repo-tidy` skill, and Windows-safe checker output. The generated layout remains one-source:
   shared rules stay in `AGENTS.md`.
+- Unreleased: DeepSeek Harness uses the same `AGENTS.md` and portable `.agents/skills/`
+  contracts; `.dsh/` remains optional for repository-specific profiles and hooks.
 - Tests: no unit suite — the check is the CI parity matrix. On Windows (2026-11-12), template
   sync, Python compile, Bash syntax, bash = Python = PS 5.1 = PS 7 trees for both families,
   idempotency, forced-ASCII output, and repo-tidy passed. ShellCheck remains a CI gate because

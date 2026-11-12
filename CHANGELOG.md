@@ -11,6 +11,11 @@ copies it into the scripts.
 
 ## [Unreleased]
 
+### Added
+
+- DeepSeek Harness compatibility: native `AGENTS.md` instructions and `.agents/skills/`
+  discovery are documented; `.dsh/` stays optional for concrete profiles and hooks.
+
 ## [2.2.0] — 2026-11-12
 
 ### Added

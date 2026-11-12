@@ -10,6 +10,11 @@ English: [CHANGELOG.md](CHANGELOG.md).
 
 ## [Unreleased]
 
+### Добавлено
+
+- Совместимость с DeepSeek Harness: документированы нативные `AGENTS.md` и
+  `.agents/skills/`; `.dsh/` остаётся опциональным для конкретных профилей и hooks.
+
 ## [2.2.0] — 2026-11-12
 
 ### Добавлено

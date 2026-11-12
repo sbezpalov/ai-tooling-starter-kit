@@ -7,7 +7,7 @@
 [English](README.md) · **Русский**
 
 Единый каркас конфигов для **Cursor, Codex, Kimi Code, Claude,
-Gemini/Antigravity, Devin/Windsurf, GitHub Copilot и OpenCode**. Контекст проекта
+Gemini/Antigravity, Devin/Windsurf, GitHub Copilot, OpenCode и DeepSeek Harness**. Контекст проекта
 описывается один раз и разворачивается одной командой.
 
 Текущий релиз: **2.2.0** (см. [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.ru.md](CHANGELOG.ru.md)).
@@ -17,13 +17,13 @@ Gemini/Antigravity, Devin/Windsurf, GitHub Copilot и OpenCode**. Контекс
 ## Модель (v2 — AGENTS.md)
 
 **`AGENTS.md` = единый источник истины.** Его нативно читают Codex, Cursor, Kimi Code,
-Devin/Windsurf, OpenCode и Copilot CLI. Claude Code и Gemini CLI используют тонкие
+Devin/Windsurf, OpenCode, DeepSeek Harness и Copilot CLI. Claude Code и Gemini CLI используют тонкие
 файлы-импорты; для Copilot есть тонкий мост для поверхностей, где `AGENTS.md`
 загружается не всегда.
 
 | Файл | Инструмент | Роль |
 |------|-----------|------|
-| `AGENTS.md` | Codex, Cursor, Kimi Code, Devin/Windsurf, OpenCode, Copilot CLI | ★ общие инструкции и контракт проверки |
+| `AGENTS.md` | Codex, Cursor, Kimi Code, Devin/Windsurf, OpenCode, DeepSeek Harness, Copilot CLI | ★ общие инструкции и контракт проверки |
 | `.cursor/rules/*.mdc` + `.cursorignore` | Cursor / `cursor-agent` | областные правила и исключения; общее остаётся в `AGENTS.md` |
 | `CLAUDE.md` + `.claude/` | Claude Code / Cowork | импорт `@AGENTS.md` + `commands/`, `agents/`, `settings.json` |
 | `GEMINI.md` | Gemini CLI / Antigravity | импорт `@./AGENTS.md` + специфика Gemini; Antigravity читает `AGENTS.md` нативно |
@@ -234,7 +234,7 @@ python3 skills/repo-tidy/scripts/check_layout.py /path/to/repo   # ERROR / OK, !
 python3 skills/repo-tidy/scripts/md_links.py /path/to/repo --fix # починка относительных ссылок
 ```
 
-Чтобы навык видели агенты с поддержкой переносимого Agent Skills, создайте ссылку в
+Чтобы навык видели агенты с поддержкой переносимого Agent Skills, включая DeepSeek Harness, создайте ссылку в
 `~/.agents/skills/`. Claude Code может брать тот же источник через `~/.claude/skills/`.
 Ссылки подхватывают обновления после `git pull`.
 

@@ -69,7 +69,7 @@ FILES = [
 # AGENTS.md — __NAME__
 
 > Shared instructions for AI coding agents and humans. Codex, Cursor, Kimi Code, Devin/Windsurf,
-> OpenCode, Copilot CLI and other AGENTS-compatible tools read this file natively. Claude Code
+> OpenCode, DeepSeek Harness, Copilot CLI and other AGENTS-compatible tools read this file natively. Claude Code
 > and Gemini CLI import it through their tool-specific files.
 > Keep it short: write down only what an agent cannot infer from the code.
 
@@ -236,6 +236,7 @@ their own entry point or add tool-specific detail.
 | Devin / Windsurf | `AGENTS.md` (native) | `.ai/artifacts/` |
 | VS Code / GitHub Copilot CLI | `AGENTS.md` where supported; `.github/copilot-instructions.md` bridge | `.ai/artifacts/` |
 | OpenCode | `AGENTS.md` (native) | `.ai/artifacts/` |
+| DeepSeek Harness | `AGENTS.md` (native); `.agents/skills/` (native); optional `.dsh/` profiles | `.ai/artifacts/` |
 | Aide (legacy, archived) | Open `AGENTS.md` explicitly; no maintained repository-instructions contract | `.ai/artifacts/` |
 
 ## Rule

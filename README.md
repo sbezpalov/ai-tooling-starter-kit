@@ -7,7 +7,7 @@
 **English** · [Русский](README.ru.md)
 
 One command that scaffolds a consistent config layout for **Cursor, Codex, Kimi Code,
-Claude, Gemini/Antigravity, Devin/Windsurf, GitHub Copilot and OpenCode**. Describe the
+Claude, Gemini/Antigravity, Devin/Windsurf, GitHub Copilot, OpenCode and DeepSeek Harness**. Describe the
 project once; supported tools read the same context. Saves time and tokens.
 
 Current release: **2.2.0** (see [CHANGELOG.md](CHANGELOG.md)). “Model v2” below names
@@ -17,12 +17,12 @@ output are **English** by default; Russian docs live in `*.ru.md`.
 ## The model (v2 — AGENTS.md)
 
 **`AGENTS.md` is the single source of truth.** Codex, Cursor, Kimi Code, Devin/Windsurf,
-OpenCode and Copilot CLI read it natively. Claude Code and Gemini CLI use thin import files;
+OpenCode, DeepSeek Harness and Copilot CLI read it natively. Claude Code and Gemini CLI use thin import files;
 Copilot also gets a thin bridge for surfaces that do not load `AGENTS.md` consistently.
 
 | File | Tool | Role |
 |------|------|------|
-| `AGENTS.md` | Codex, Cursor, Kimi Code, Devin/Windsurf, OpenCode, Copilot CLI | ★ shared project instructions and verification contract |
+| `AGENTS.md` | Codex, Cursor, Kimi Code, Devin/Windsurf, OpenCode, DeepSeek Harness, Copilot CLI | ★ shared project instructions and verification contract |
 | `.cursor/rules/*.mdc` + `.cursorignore` | Cursor / `cursor-agent` | scoped rules and exclusions; shared rules stay in `AGENTS.md` |
 | `CLAUDE.md` + `.claude/` | Claude Code / Cowork | `@AGENTS.md` import + `commands/`, `agents/`, `settings.json` |
 | `GEMINI.md` | Gemini CLI / Antigravity | `@./AGENTS.md` import + Gemini specifics; Antigravity reads `AGENTS.md` natively |
@@ -232,7 +232,8 @@ python3 skills/repo-tidy/scripts/check_layout.py /path/to/repo   # ERROR / OK, !
 python3 skills/repo-tidy/scripts/md_links.py /path/to/repo --fix # repair relative links
 ```
 
-To expose it to agents that support the portable Agent Skills location, link it into
+To expose it to agents that support the portable Agent Skills location (including DeepSeek
+Harness), link it into
 `~/.agents/skills/`. Claude Code can use the same source through `~/.claude/skills/`.
 Links keep the skill current after `git pull`.
 

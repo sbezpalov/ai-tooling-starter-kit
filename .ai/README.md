@@ -13,6 +13,7 @@ their own entry point or add tool-specific detail.
 | Devin / Windsurf | `AGENTS.md` (native) | `.ai/artifacts/` |
 | VS Code / GitHub Copilot CLI | `AGENTS.md` where supported; `.github/copilot-instructions.md` bridge | `.ai/artifacts/` |
 | OpenCode | `AGENTS.md` (native) | `.ai/artifacts/` |
+| DeepSeek Harness | `AGENTS.md` (native); `.agents/skills/` (native); optional `.dsh/` profiles | `.ai/artifacts/` |
 | Aide (legacy, archived) | Open `AGENTS.md` explicitly; no maintained repository-instructions contract | `.ai/artifacts/` |
 
 ## Rule
@@ -33,6 +34,7 @@ from older kit versions.
 | [`2026-07-30-codex-support-plan.md`](artifacts/2026-07-30-codex-support-plan.md) | Pre-change plan for Codex support (shipped in 1.1.0) |
 | [`2026-11-04-generator-vs-repo-tidy-tradition.md`](artifacts/2026-11-04-generator-vs-repo-tidy-tradition.md) | Where the generated layout differed from the repo-tidy tradition and what was adopted |
 | [`2026-11-12-agent-compatibility.md`](artifacts/2026-11-12-agent-compatibility.md) | Evidence and decisions for the 2.2.0 multi-agent compatibility map |
+| [`2026-11-12-deepseek-harness-support.md`](artifacts/2026-11-12-deepseek-harness-support.md) | Addendum for native DeepSeek Harness instructions and skill discovery |
 
 This repository is itself scaffolded by the kit (dogfood): `.claude/` and `.cursor/` hold
 no repository-specific commands, agents or rules yet.
