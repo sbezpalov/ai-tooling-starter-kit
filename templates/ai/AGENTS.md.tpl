@@ -22,6 +22,15 @@ __DESC__
 ## 5. How to make changes (agent)
 <!-- TODO: exact commands (install, test, lint, build) and non-obvious rules — module boundaries, generated code not to edit, naming. -->
 
+- Владелец (sbezpalov) не покупает GitHub billing и платные минуты Actions: личный тариф
+  GitHub Pro, много приватных репозиториев.
+- Если GitHub Actions не запускается из-за лимита расходов или неуспешной оплаты
+  (`recent account payments have failed or your spending limit needs to be increased`),
+  это ожидаемое поведение, а не сбой.
+- Не предлагать решения по биллингу и не спрашивать, чинить ли это; максимум коротко
+  отметить, что CI не запускался, и опираться на локальные проверки теми же командами,
+  что в workflow.
+
 ## 6. Security (NEVER)
 - Commit or print secrets (`.env`, keys, tokens); only `*.example` files belong in the repo.
 - Run destructive operations on production data without explicit confirmation.

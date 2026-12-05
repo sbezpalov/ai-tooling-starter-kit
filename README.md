@@ -1,7 +1,7 @@
 # AI Tooling Starter Kit
 
 [![CI](https://github.com/sbezpalov/ai-tooling-starter-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sbezpalov/ai-tooling-starter-kit/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.3.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **English** · [Русский](README.ru.md)
@@ -10,7 +10,7 @@ One command that scaffolds a consistent config layout for **Cursor, Codex, Kimi 
 Claude, Gemini/Antigravity, Devin/Windsurf, GitHub Copilot, OpenCode and DeepSeek Harness**. Describe the
 project once; supported tools read the same context. Saves time and tokens.
 
-Current release: **2.2.0** (see [CHANGELOG.md](CHANGELOG.md)). “Model v2” below names
+Current release: **2.3.0** (see [CHANGELOG.md](CHANGELOG.md)). “Model v2” below names
 the architectural generation (AGENTS.md), not the semver. Generated scaffolds and CLI
 output are **English** by default; Russian docs live in `*.ru.md`.
 
@@ -177,6 +177,10 @@ next to the real script — a symlink is followed to it, a copied file has no co
 2. Optionally add domain rules in `.cursor/rules/*.mdc` and Gemini specifics in `GEMINI.md`.
 3. Commit: `git add -A && git commit -m "chore: scaffold AI tooling (AGENTS.md model)"`.
 
+The GitHub Actions note in `AGENTS.md` is a standing rule, not a TODO: the owner does not buy
+Actions minutes. If a workflow does not start because of the spending limit or a failed payment,
+that is expected. Leave the note in place.
+
 ## What `.claude/settings.json` does and does not protect
 
 The generated `deny` list blocks the obvious mistakes (reading `.env`/keys with Claude's
@@ -271,5 +275,5 @@ in **all three scripts at once**, or CI will catch the divergence. For security 
 projects freely.
 
 ---
-*Release 2.2.0 is exercised by CI: dry-run, real run, idempotency, and byte-for-byte
+*Release 2.3.0 is exercised by CI: dry-run, real run, idempotency, and byte-for-byte
 equality across all three implementations (ubuntu + windows-latest, PowerShell 5.1 and 7).*

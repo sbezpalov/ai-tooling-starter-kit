@@ -16,6 +16,20 @@ copies it into the scripts.
 - DeepSeek Harness compatibility: native `AGENTS.md` instructions and `.agents/skills/`
   discovery are documented; `.dsh/` stays optional for concrete profiles and hooks.
 
+## [2.3.0] — 2026-12-05
+
+### Added
+
+- Generated `AGENTS.md` (§5) includes a standing rule: the owner (sbezpalov) does not buy
+  GitHub billing or paid Actions minutes (personal GitHub Pro, many private repositories).
+  If GitHub Actions does not start because of the spending limit or a failed payment
+  (`recent account payments have failed or your spending limit needs to be increased`),
+  that is expected, not a failure. Do not propose billing fixes and do not ask whether to
+  fix it; at most note briefly that CI did not run, and rely on local checks with the same
+  commands as the workflow.
+- This repository's `AGENTS.md` carries the same rule. Claude, Cursor, Copilot and Gemini
+  files stay thin pointers to `AGENTS.md`.
+
 ## [2.2.0] — 2026-11-12
 
 ### Added

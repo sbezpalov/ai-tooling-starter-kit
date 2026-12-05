@@ -1,7 +1,7 @@
 # AI Tooling Starter Kit
 
 [![CI](https://github.com/sbezpalov/ai-tooling-starter-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sbezpalov/ai-tooling-starter-kit/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.3.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [English](README.md) · **Русский**
@@ -10,7 +10,7 @@
 Gemini/Antigravity, Devin/Windsurf, GitHub Copilot, OpenCode и DeepSeek Harness**. Контекст проекта
 описывается один раз и разворачивается одной командой.
 
-Текущий релиз: **2.2.0** (см. [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.ru.md](CHANGELOG.ru.md)).
+Текущий релиз: **2.3.0** (см. [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.ru.md](CHANGELOG.ru.md)).
 «Модель v2» ниже — название архитектурного поколения (AGENTS.md), не semver.
 Шаблоны каркаса и вывод CLI по умолчанию на **английском**; русские документы — в `*.ru.md`.
 
@@ -179,6 +179,10 @@ alias ai-init="/path/to/ai-tooling-starter-kit/init-ai-tooling.sh"
 2. При необходимости — доменные правила в `.cursor/rules/*.mdc` и специфика Gemini в `GEMINI.md`.
 3. Коммит: `git add -A && git commit -m "chore: scaffold AI tooling (AGENTS.md model)"`.
 
+Заметка про GitHub Actions в `AGENTS.md` — постоянное правило, не TODO: владелец не покупает
+минуты Actions. Если workflow не стартовал из-за лимита расходов или неуспешной оплаты, это
+ожидаемо. Заметку не удалять.
+
 ## Что `.claude/settings.json` защищает, а что нет
 
 Сгенерированный список `deny` закрывает очевидные ошибки (чтение `.env` и ключей
@@ -273,5 +277,5 @@ Issues и pull request'ы приветствуются — см. [CONTRIBUTING.m
 открытые проекты.
 
 ---
-*Релиз 2.2.0 проверяется в CI: dry-run, реальный прогон, идемпотентность и побайтовое
+*Релиз 2.3.0 проверяется в CI: dry-run, реальный прогон, идемпотентность и побайтовое
 совпадение результата трёх реализаций (ubuntu + windows-latest, PowerShell 5.1 и 7).*
