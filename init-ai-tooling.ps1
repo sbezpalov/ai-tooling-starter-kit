@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    init-ai-tooling.ps1 (2.2.0, AGENTS.md model) — PowerShell version for Windows 11/10.
+    init-ai-tooling.ps1 (2.3.0, AGENTS.md model) — PowerShell version for Windows 11/10.
 
 .DESCRIPTION
     Deploys an AI tooling scaffold (Claude, Codex, Cursor, Gemini/Antigravity) in the
@@ -54,7 +54,7 @@ param (
 )
 
 # Separate constant from -Version: PowerShell variable names are case-insensitive.
-$ToolVersion = "2.2.0"
+$ToolVersion = "2.3.0"
 
 $ErrorActionPreference = "Stop"
 
@@ -218,6 +218,15 @@ __DESC__
 
 ## 5. How to make changes (agent)
 <!-- TODO: exact commands (install, test, lint, build) and non-obvious rules — module boundaries, generated code not to edit, naming. -->
+
+- Владелец (sbezpalov) не покупает GitHub billing и платные минуты Actions: личный тариф
+  GitHub Pro, много приватных репозиториев.
+- Если GitHub Actions не запускается из-за лимита расходов или неуспешной оплаты
+  (`recent account payments have failed or your spending limit needs to be increased`),
+  это ожидаемое поведение, а не сбой.
+- Не предлагать решения по биллингу и не спрашивать, чинить ли это; максимум коротко
+  отметить, что CI не запускался, и опираться на локальные проверки теми же командами,
+  что в workflow.
 
 ## 6. Security (NEVER)
 - Commit or print secrets (`.env`, keys, tokens); only `*.example` files belong in the repo.

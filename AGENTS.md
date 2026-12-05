@@ -29,6 +29,9 @@ Bash, Python 3.6+ (stdlib only), PowerShell 5.1 and 7+. CI — GitHub Actions
 | `.ai/`, `.claude/`, `.cursor/` | This repository's own AI layout, scaffolded by the kit (dogfood) |
 
 ## 4. Status / current priority
+- Release **2.3.0** (2026-12-05): generated `AGENTS.md` and this file record that GitHub Actions
+  not starting because of the spending limit or a failed payment is expected. Shared rules stay
+  in `AGENTS.md`.
 - Release **2.2.0** (2026-11-12): broader agent compatibility, a Copilot bridge, the bundled
   `repo-tidy` skill, and Windows-safe checker output. The generated layout remains one-source:
   shared rules stay in `AGENTS.md`.
@@ -66,6 +69,15 @@ names, PS 5.1 + 7) lives in `.github/workflows/ci.yml`.
   Python 3.9+ (they are tools, not scaffolded code).
 - Paths the kit no longer generates go in `layout.json` `legacy_files` / `legacy_artifact_dirs`
   so `--prune-legacy` reports them.
+
+- Владелец (sbezpalov) не покупает GitHub billing и платные минуты Actions: личный тариф
+  GitHub Pro, много приватных репозиториев.
+- Если GitHub Actions не запускается из-за лимита расходов или неуспешной оплаты
+  (`recent account payments have failed or your spending limit needs to be increased`),
+  это ожидаемое поведение, а не сбой.
+- Не предлагать решения по биллингу и не спрашивать, чинить ли это; максимум коротко
+  отметить, что CI не запускался, и опираться на локальные проверки теми же командами,
+  что в workflow.
 
 ## 6. Security (NEVER)
 - Commit or print secrets (`.env`, keys, tokens); only `*.example` files belong in the repo.

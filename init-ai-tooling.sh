@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# init-ai-tooling.sh (2.2.0, AGENTS.md model) — deploys an AI tooling scaffold
+# init-ai-tooling.sh (2.3.0, AGENTS.md model) — deploys an AI tooling scaffold
 # (Claude, Codex, Cursor, Gemini/Antigravity) in the current repository.
 #
 # Model: AGENTS.md = single source of truth (read natively by Codex, Cursor,
@@ -9,7 +9,7 @@
 # Idempotent (without --force does not touch existing files). Self-contained (templates inside).
 set -euo pipefail
 
-VERSION="2.2.0"
+VERSION="2.3.0"
 NAME=""; DESC=""; FORCE=0; DRYRUN=0; NO_GITIGNORE=0; PRUNE_LEGACY=0
 ALSO_REPO=0; REPO_PROFILE="full"
 
@@ -141,6 +141,15 @@ __DESC__
 
 ## 5. How to make changes (agent)
 <!-- TODO: exact commands (install, test, lint, build) and non-obvious rules — module boundaries, generated code not to edit, naming. -->
+
+- Владелец (sbezpalov) не покупает GitHub billing и платные минуты Actions: личный тариф
+  GitHub Pro, много приватных репозиториев.
+- Если GitHub Actions не запускается из-за лимита расходов или неуспешной оплаты
+  (`recent account payments have failed or your spending limit needs to be increased`),
+  это ожидаемое поведение, а не сбой.
+- Не предлагать решения по биллингу и не спрашивать, чинить ли это; максимум коротко
+  отметить, что CI не запускался, и опираться на локальные проверки теми же командами,
+  что в workflow.
 
 ## 6. Security (NEVER)
 - Commit or print secrets (`.env`, keys, tokens); only `*.example` files belong in the repo.
